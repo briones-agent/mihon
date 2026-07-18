@@ -1,3 +1,20 @@
+# Mihon + React Native
+
+This is an experimental fork of the official [Mihon](https://github.com/mihonapp/mihon) with the sole purpose of testing brownfield support for Expo and React Native in large native-first codebases. Its commits serve as a reference for anyone interested in integrating React Native into an existing Android app, especially those that don't want to refactor the whole project structure to accommodate React Native.
+
+This project uses Expo's brownfield isolated approach
+
+## Integration steps
+
+Check commits for detailed steps, full instructions can be found in the [expo-brownfield documentation](https://docs.expo.dev/brownfield/overview/).
+
+1. **Create the Expo app**: Run `npx create-expo-app expo-app --template default@canary` to set up a new Expo app.
+2. **Install expo-brownfield**: Add expo-brownfield to your project `npx expo install expo-brownfield` and generate a AAR.
+3. **Add React Native view**: Integrate the Expo app AAR into the existing Android app.
+
+<details>
+<summary>Mihon</summary>
+
 <div align="center">
 
 <a href="https://mihon.app">
@@ -84,3 +101,5 @@ limitations under the License.
 </pre>
 
 </div>
+
+</details>
