@@ -83,6 +83,9 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         patchInjekt()
         TelemetryConfig.init(applicationContext)
 
+        // expo-brownfield demo: initialize the React Native runtime shipped in the mihonexpo fused AAR
+        eu.kanade.tachiyomi.expo.BrownfieldLifecycleDispatcher.onApplicationCreate(this)
+
         GlobalExceptionHandler.initialize(applicationContext, CrashActivity::class.java)
 
         // TLS 1.3 support for Android < 10

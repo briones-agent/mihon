@@ -1,61 +1,86 @@
+import { popToNative, setNativeBackEnabled } from 'expo-brownfield';
+import Constants from 'expo-constants';
 import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
 import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+const MIHON_BLUE = '#2E84BF';
 
 export default function HomeScreen() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+            Mihon × Expo
+          </ThemedText>
+          <ThemedText type="small" style={styles.subtitle}>
+            This screen is React Native, rendered inside Mihon by
+            expo-brownfield — shipped as a single fused AAR.
           </ThemedText>
         </ThemedView>
 
         <ThemedText type="code" style={styles.code}>
-          get started
+          runtime
         </ThemedText>
 
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
           <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+            title="Host app"
+            hint={<ThemedText type="code">Mihon</ThemedText>}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
           <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
+            title="Expo SDK"
+            hint={
+              <ThemedText type="code">
+                {Constants.expoConfig?.sdkVersion ?? 'unknown'}
+              </ThemedText>
+            }
+          />
+          <HintRow
+            title="React Native"
+            hint={
+              <ThemedText type="code">
+                {Platform.constants.reactNativeVersion.major}.
+                {Platform.constants.reactNativeVersion.minor}.
+                {Platform.constants.reactNativeVersion.patch}
+              </ThemedText>
+            }
+          />
+          <HintRow
+            title="JS engine"
+            hint={
+              <ThemedText type="code">
+                {(globalThis as { HermesInternal?: object }).HermesInternal
+                  ? 'Hermes'
+                  : 'JSC'}
+              </ThemedText>
+            }
+          />
+          <HintRow
+            title="Device"
+            hint={
+              <ThemedText type="code">
+                {Device.modelName ?? 'unknown'} · API {Device.platformApiLevel}
+              </ThemedText>
+            }
           />
         </ThemedView>
 
-        {Platform.OS === 'web' && <WebBadge />}
+        <Pressable
+          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+          onPress={() => {
+            setNativeBackEnabled(true);
+            popToNative();
+          }}
+        >
+          <ThemedText style={styles.buttonLabel}>Back to Mihon</ThemedText>
+        </Pressable>
       </SafeAreaView>
     </ThemedView>
   );
@@ -84,6 +109,10 @@ const styles = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
+    color: MIHON_BLUE,
+  },
+  subtitle: {
+    textAlign: 'center',
   },
   code: {
     textTransform: 'uppercase',
@@ -94,5 +123,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.four,
     borderRadius: Spacing.four,
+  },
+  button: {
+    alignSelf: 'stretch',
+    backgroundColor: MIHON_BLUE,
+    borderRadius: Spacing.four,
+    paddingVertical: Spacing.three,
+    alignItems: 'center',
+  },
+  buttonPressed: {
+    opacity: 0.8,
+  },
+  buttonLabel: {
+    color: '#FFFFFF',
+    fontWeight: '600',
   },
 });

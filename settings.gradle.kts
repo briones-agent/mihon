@@ -23,6 +23,9 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven(url = "https://www.jitpack.io")
+        // expo-brownfield demo: the mihonexpo fused AAR (built from ./expo-app via
+        // `npx expo-brownfield build:android --fused`) is published to the local Maven repo.
+        mavenLocal()
     }
 }
 

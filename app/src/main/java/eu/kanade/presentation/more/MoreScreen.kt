@@ -1,5 +1,6 @@
 package eu.kanade.presentation.more
 
+import android.content.Intent
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
@@ -9,11 +10,13 @@ import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.GetApp
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.QueryStats
+import androidx.compose.material.icons.outlined.RocketLaunch
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
@@ -121,6 +124,18 @@ fun MoreScreen(
                     title = stringResource(MR.strings.label_data_storage),
                     icon = Icons.Outlined.Storage,
                     onPreferenceClick = onClickDataAndStorage,
+                )
+            }
+            item {
+                // expo-brownfield demo: opens the React Native screen from the mihonexpo fused AAR
+                val context = LocalContext.current
+                TextPreferenceWidget(
+                    title = "Expo demo",
+                    subtitle = "React Native screen via expo-brownfield",
+                    icon = Icons.Outlined.RocketLaunch,
+                    onPreferenceClick = {
+                        context.startActivity(Intent(context, eu.kanade.tachiyomi.expo.ExpoActivity::class.java))
+                    },
                 )
             }
 

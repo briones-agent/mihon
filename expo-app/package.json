@@ -3,13 +3,12 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "dependencies": {
-    "@expo/ui": "57.0.0-canary-20260716-381e806",
     "expo": "57.0.0-canary-20260716-381e806",
+    "expo-brownfield": "file:../../expo/packages/expo-brownfield",
+    "expo-build-properties": "57.0.0-canary-20260716-381e806",
     "expo-constants": "57.0.0-canary-20260716-381e806",
     "expo-device": "57.0.0-canary-20260716-381e806",
     "expo-font": "57.0.0-canary-20260716-381e806",
-    "expo-glass-effect": "57.0.0-canary-20260716-381e806",
-    "expo-image": "57.0.0-canary-20260716-381e806",
     "expo-linking": "57.0.0-canary-20260716-381e806",
     "expo-router": "57.0.0-canary-20260716-381e806",
     "expo-splash-screen": "57.0.0-canary-20260716-381e806",
@@ -31,11 +30,18 @@
     "@types/react": "~19.2.2",
     "typescript": "~6.0.3"
   },
+  "expo": {
+    "autolinking": {
+      "android": {
+        "exclude": ["@expo/ui"]
+      }
+    }
+  },
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint"
   },

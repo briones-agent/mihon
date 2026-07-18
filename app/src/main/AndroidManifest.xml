@@ -49,6 +49,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Tachiyomi">
 
+        <!-- expo-brownfield demo: hosts the React Native screen -->
+        <activity
+            android:name=".expo.ExpoActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
         <activity
             android:name=".ui.main.MainActivity"
             android:exported="true"
