@@ -206,31 +206,12 @@ baselineProfile {
 dependencies {
     baselineProfile(projects.baselineProfile)
 
-    // expo-brownfield demo: single fused AAR built from ./expo-app via
-    // `npx expo-brownfield build:android --fused` (PR expo/expo#47921), published to mavenLocal.
-    implementation("app.mihon:mihonexpo-fused-release:1.0.0")
-    // The fused AAR bumps com.google.android.material 1.12.0 -> 1.13.0, which no longer pulls in
-    // the androidx.legacy chain that transitively provided localbroadcastmanager (used directly
-    // by Installer.kt). Declare it explicitly.
+    // Isolated Expo brownfield integration: the fused AAR contains the native runtime,
+    // Expo modules, and production JavaScript bundle, so this app needs no Node/RN toolchain.
+    implementation("dev.expo.brownfield:expobrownfield-fused-release:1.0.1")
+    // Used directly by Installer.kt; keep it explicit because the fused artifact's lean
+    // dependency metadata no longer supplies it through an unrelated transitive dependency.
     implementation("androidx.localbroadcastmanager:localbroadcastmanager:1.0.0")
-    // The fused AAR's bundled native libs (libappmodules.so etc.) were compiled against the
-    // *release* variant of React Native's prebuilt AARs. Debug hosts would otherwise resolve the
-    // debug variant of react-android/hermes-android (AGP BuildTypeAttr matching), and mixing the
-    // two segfaults in folly at startup. Pin both to release explicitly; the capability conflict
-    // this creates with the AAR's own (debug-matched) edge is resolved below in favor of release.
-    listOf(
-        "com.facebook.react:react-android:0.86.0",
-        "com.facebook.hermes:hermes-android:250829098.0.14",
-    ).forEach { coords ->
-        implementation(coords) {
-            attributes {
-                attribute(
-                    com.android.build.api.attributes.BuildTypeAttr.ATTRIBUTE,
-                    objects.named(com.android.build.api.attributes.BuildTypeAttr::class.java, "release"),
-                )
-            }
-        }
-    }
 
     implementation(projects.i18n)
     implementation(projects.core.archive)
@@ -371,19 +352,5 @@ androidComponents {
         // Only excluding in standard flavor because this breaks
         // Layout Inspector's Compose tree
         it.packaging.resources.excludes.add("META-INF/*.version")
-    }
-}
-
-// expo-brownfield demo: resolve the react-android/hermes-android variant conflict (created by the
-// release-pinned dependencies above vs. the debug-matched transitive edge from the fused AAR)
-// in favor of the release variant, whose ABI matches the AAR's bundled native libraries.
-configurations.configureEach {
-    resolutionStrategy.capabilitiesResolution {
-        listOf("com.facebook.react:react-android", "com.facebook.hermes:hermes-android").forEach { capability ->
-            withCapability(capability) {
-                candidates.firstOrNull { it.variantName.contains("release", ignoreCase = true) }?.let { select(it) }
-                because("expo-brownfield fused AAR ships native libs built against release react-android")
-            }
-        }
     }
 }
