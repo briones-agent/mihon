@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.more.settings.widget.SwitchPreferenceWidget
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
 import eu.kanade.tachiyomi.R
+import eu.kanade.tachiyomi.expo.ExpoActivity
 import eu.kanade.tachiyomi.ui.more.DownloadQueueState
 import tachiyomi.core.common.Constants
 import tachiyomi.i18n.MR
@@ -127,14 +128,14 @@ fun MoreScreen(
                 )
             }
             item {
-                // expo-brownfield demo: opens the React Native screen from the mihonexpo fused AAR
+                // Opens the React Native screen embedded in the isolated fused AAR.
                 val context = LocalContext.current
                 TextPreferenceWidget(
                     title = "Expo demo",
                     subtitle = "React Native screen via expo-brownfield",
                     icon = Icons.Outlined.RocketLaunch,
                     onPreferenceClick = {
-                        context.startActivity(Intent(context, eu.kanade.tachiyomi.expo.ExpoActivity::class.java))
+                        context.startActivity(Intent(context, ExpoActivity::class.java))
                     },
                 )
             }

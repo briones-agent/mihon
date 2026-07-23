@@ -22,6 +22,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.allowRgb565
 import coil3.request.crossfade
 import coil3.util.DebugLogger
+import dev.expo.brownfield.BrownfieldLifecycleDispatcher
 import dev.mihon.injekt.patchInjekt
 import eu.kanade.domain.DomainModule
 import eu.kanade.domain.base.BasePreferences
@@ -83,8 +84,8 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         patchInjekt()
         TelemetryConfig.init(applicationContext)
 
-        // expo-brownfield demo: initialize the React Native runtime shipped in the mihonexpo fused AAR
-        eu.kanade.tachiyomi.expo.BrownfieldLifecycleDispatcher.onApplicationCreate(this)
+        // Initialize the React Native runtime shipped in the isolated fused AAR.
+        BrownfieldLifecycleDispatcher.onApplicationCreate(this)
 
         GlobalExceptionHandler.initialize(applicationContext, CrashActivity::class.java)
 

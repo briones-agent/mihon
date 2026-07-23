@@ -49,7 +49,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Tachiyomi">
 
-        <!-- expo-brownfield demo: hosts the React Native screen -->
+        <!-- Hosts the React Native screen from the isolated Expo fused AAR. -->
         <activity
             android:name=".expo.ExpoActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
